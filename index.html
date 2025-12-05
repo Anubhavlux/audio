@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>My Audiobook – Resume‑Ready</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; }
+    audio { width: 100%; max-width: 600px; }
+  </style>
+</head>
+<body>
+
+<h1>My 500 MB Audiobook</h1>
+
+<audio id="player" controls preload="metadata">
+  <!-- Replace the src with your own direct link -->
+  <source src="https://drive.google.com/uc?export=download&id=1B7UVTN1HbC3JeOiFuoUhSE_CU4x7hsuE"
+          type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+
+<script>
+  (function(){
+    const player   = document.getElementById('player');
+    const storageKey = 'my-audiobook-position';
+
+    // Load saved position when the metadata is ready
+    player.addEventListener('loadedmetadata', () => {
+      const saved = parseFloat(localStorage.getItem(storageKey));
+      if (!isNaN(saved) && saved < player.duration) {
+        player.currentTime = saved;
+      }
+    });
+
+    // Save position every time the time updates (≈ 1 s)
+    player.addEventListener('timeupdate', () => {
+      localStorage.setItem(storageKey, player.currentTime);
+    });
+
+    // Optional: Clear position when finished
+    player.addEventListener('ended', () => {
+      localStorage.removeItem(storageKey);
+    });
+  })();
+</script>
+
+</body>
+</html>
